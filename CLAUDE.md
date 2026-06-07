@@ -2,6 +2,14 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+# Claude Context
+
+## Personal context
+For preferences and working style, always read these files from the
+skips-brain repo before starting work:
+- about-skip.md
+- preferences.md
+
 ## Commands
 
 ```bash
