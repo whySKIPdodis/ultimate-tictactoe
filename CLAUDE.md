@@ -94,3 +94,14 @@ All styles are inline style objects — no CSS framework, no CSS modules. The on
 |---|---|
 | `uttt-theme` | selected theme name |
 | `uttt-player-id` | anonymous player UUID |
+
+## Mobile Strategy
+
+Discussed 2026-06-07. Key decisions for future reference:
+
+- **PWA already works** — users can install from the browser today (home screen, offline support). No App Store required for this path.
+- **Capacitor** is the chosen path for App Store distribution. It wraps the existing `dist/` build in a native WebView shell — no changes to game logic or UI code needed. Free and open source.
+- **iOS requirements**: Mac + Xcode + Apple Developer account ($99/yr). After initial setup, deploys are just `npm run build && npx cap sync` then archive in Xcode.
+- **React Native rewrite was considered and rejected** — not worth it for a UI-heavy board game. The ceiling for Capacitor (3D, physics engines, 60fps particles) is not relevant here.
+- **Scales fine for**: new game modes with similar UI, new themes/skins, new rule variants, additional board games. These are all web code changes — Capacitor is transparent to them.
+- **Acquisition**: tech stack is not a blocker. Buyers care about users and revenue. The pure-JS `gameLogic.js` + presentation-only `GameUI.jsx` architecture makes a future React Native migration tractable if ever required.
