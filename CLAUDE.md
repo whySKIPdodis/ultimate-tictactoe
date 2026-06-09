@@ -94,3 +94,62 @@ All styles are inline style objects — no CSS framework, no CSS modules. The on
 |---|---|
 | `uttt-theme` | selected theme name |
 | `uttt-player-id` | anonymous player UUID |
+
+---
+
+## App Store Deployment (Capacitor) — IN PROGRESS
+
+The plan is to wrap this PWA with **Capacitor** (by Ionic) for submission to the Apple App Store and Google Play Store. No code changes have been made yet.
+
+### What Capacitor is
+
+A free npm tool — no account needed. It takes the Vite build output (`dist/`) and packages it in a native iOS/Android shell. Install via npm, no login required.
+
+### External accounts needed (user must set these up)
+
+| Account | Where | Cost |
+|---|---|---|
+| Apple Developer Program | developer.apple.com/enroll | $99/year |
+| Google Play Developer | play.google.com/console | $25 one-time |
+
+User has a MacBook, which is required for iOS builds (Xcode).
+
+### Pending code tasks (next session)
+
+1. **Install packages**
+   ```bash
+   npm install @capacitor/core @capacitor/ios @capacitor/android
+   npm install -D @capacitor/cli @capacitor/assets
+   ```
+
+2. **Create `capacitor.config.ts`** at repo root:
+   ```ts
+   import type { CapacitorConfig } from '@capacitor/cli';
+   const config: CapacitorConfig = {
+     appId: 'com.skip.ultimatettt',
+     appName: 'Ultimate TTT',
+     webDir: 'dist',
+   };
+   export default config;
+   ```
+
+3. **Add scripts to `package.json`**:
+   ```json
+   "cap:sync": "npm run build && npx cap sync",
+   "cap:ios": "npm run cap:sync && npx cap open ios",
+   "cap:android": "npm run cap:sync && npx cap open android"
+   ```
+
+4. **Add native platforms**: `npx cap add ios && npx cap add android`
+
+5. **Provide a 1024×1024 source icon** at `assets/icon.png` and splash at `assets/splash.png`, then run `npx capacitor-assets generate` to produce all required sizes.
+
+6. **Update `.gitignore`** with native build artifact paths (Pods, .gradle, build dirs).
+
+7. **Supabase CORS**: In the Supabase dashboard → Auth → URL Configuration, add `capacitor://localhost` (iOS) and `http://localhost` (Android) to allowed origins so online multiplayer works from the native app.
+
+### Notes
+
+- The existing PWA setup (`vite-plugin-pwa`, `viewport-fit=cover`, Apple meta tags) is already compatible with Capacitor — no changes needed there.
+- The Vite `base` is already `/` (default), which is correct for Capacitor's local file serving.
+- `localStorage` (theme, player ID) works normally in Capacitor's WebView.
